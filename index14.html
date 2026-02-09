@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <title>small shope</title>
+    <style>
+        /* Qurxin (CSS) aad u yar oo fudud */
+        body { 
+            font-family: sans-serif; 
+            padding: 20px; 
+            background-color: #f0f0f0;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 300px;
+        }
+        input { 
+            width: 60px; 
+            margin-left: 10px;
+            padding: 5px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px 15px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        h3 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>small shop calcalator</h2>
+
+        <!-- Shayga 1aad -->
+        <div>
+            <label for="tufaax">Tufaax ($2 midkiiba):</label>
+            <input type="number" id="tufaax" value="0" min="0">
+        </div>
+        <br>
+        <!-- Shayga 2aad -->
+        <div>
+            <label for="moos">Moos ($1 midkiiba):</label>
+            <input type="number" id="moos" value="0" min="0">
+        </div>
+
+        <!-- Badhanka Xisaabinta -->
+        <button onclick="xisaabiQiimaha()">Xisaabi Wadarta</button>
+
+        <!-- Meesha lagu soo bandhigo wadarta -->
+        <h3 id="wadarta">Wadarta Guud: $0.00</h3>
+    </div>
+
+
+    <script>
+        // Kani waa JavaScript-ka (Maskaxda barnaamijka)
+
+        function xisaabiQiimaha() {
+            // 1. Soo qaado tirada uu isticmaaluhu galiyay
+            const tiradaTufaaxa = document.getElementById('tufaax').value;
+            const tiradaMooska = document.getElementById('moos').value;
+
+            // 2. Qiimaha shay kasta
+            const qiimahaTufaaxa = 2;
+            const qiimahaMooska = 1;
+
+            // 3. Xisaabi wadarta guud
+            const wadarta = (tiradaTufaaxa * qiimahaTufaaxa) + (tiradaMooska * qiimahaMooska);
+
+            // 4. Soo bandhig natiijada
+            const meeshaWadarta = document.getElementById('wadarta');
+            meeshaWadarta.textContent = 'Wadarta Guud: $' + wadarta.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>
